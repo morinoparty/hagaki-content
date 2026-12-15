@@ -3,7 +3,8 @@
 ## deploy の流れ
 - deploy は通常 GitHub Actions (`.github/workflows/deploy.yml`) が行います。
   - PR と main への push で `pnpm install --frozen-lockfile` → `pnpm run typecheck` → `pnpm exec cf build --mode production` → `pnpm exec cf deploy --prebuilt --mode production --dry-run` を実行します。
-  - main への push のときだけ `pnpm exec cf deploy --prebuilt --mode production` で本番に deploy します。
+  - main への push と main での手動実行のときだけ `pnpm exec cf deploy --prebuilt --mode production` で本番に deploy します。
+  - Dependabot の PR は `.github/workflows/dependabot_auto_merge.yml` が Deploy の成功後に squash マージし (patch / minor のみ)、GITHUB_TOKEN のマージでは push のワークフローが起動しないため、マージ後に `deploy.yml` を main で `workflow_dispatch` して本番に deploy します。
 - 手動 deploy (`pnpm exec cf deploy --mode production`) や `pnpm run deploy` は、ユーザーに明示的に頼まれたとき以外は実行しないでください。
 - 検証には認証情報の要らない `--dry-run` を使ってください。
 
