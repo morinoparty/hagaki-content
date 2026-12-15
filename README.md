@@ -40,7 +40,7 @@ pnpm run typecheck
 
 ## deploy
 
-- **GitHub Actions**: PR・main への push・手動実行で build と dry-run を実行し、main への push と main での手動実行のときだけ本番に deploy します (`.github/workflows/deploy.yml`)。Dependabot の PR は `.github/workflows/dependabot_auto_merge.yml` が Deploy の成功後に squash マージし (patch / minor のみ)、GITHUB_TOKEN のマージでは push のワークフローが起動しないため、マージ後に `deploy.yml` を main で `workflow_dispatch` して本番に deploy します。
+- **GitHub Actions**: PR・main への push・手動実行で build と dry-run を実行し、main への push と main での手動実行のときだけ本番に deploy します (`.github/workflows/deploy.yml`)。Dependabot の PR は `.github/workflows/dependabot_auto_merge.yml` が Deploy の成功後に squash マージし (patch / minor のみ)、GITHUB_TOKEN のマージでは push のワークフローが起動しないため、マージ後に `deploy.yml` を main で `workflow_dispatch` して本番に deploy します。`.github/workflows` を変える PR (GitHub Actions の更新など) は GITHUB_TOKEN ではマージできないため、手でマージします。
 - **手動**: `.env` を埋めたうえで
 
   ```sh
